@@ -8,7 +8,7 @@ import {
 import { RouterModule } from '@angular/router';
 import { AlertController, ToastController, NavController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, barbellOutline, trashOutline, createOutline, chevronForwardOutline } from 'ionicons/icons';
+import { add, barbellOutline, trashOutline, createOutline, chevronForwardOutline, swapHorizontalOutline } from 'ionicons/icons';
 
 import { DivisaoModel } from '../../model/divisao.model';
 import { UsuarioModel } from '../../model/usuario.model';
@@ -44,7 +44,8 @@ export class DivisoesPage implements OnInit {
       'barbell-outline': barbellOutline,
       'trash-outline': trashOutline,
       'create-outline': createOutline,
-      'chevron-forward-outline': chevronForwardOutline
+      'chevron-forward-outline': chevronForwardOutline,
+      'swap-horizontal-outline': swapHorizontalOutline
     });
     this.usuario = new UsuarioModel();
   }

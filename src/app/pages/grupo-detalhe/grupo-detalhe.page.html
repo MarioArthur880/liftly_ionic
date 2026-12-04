@@ -1,76 +1,106 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/comunidade"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/comunidade" text=""></ion-back-button>
     </ion-buttons>
-    <ion-title>{{ grupo.nome || 'Grupo' }}</ion-title>
+    <ion-title>
+      <span class="titulo-grupo">
+        <span class="titulo-nome">{{ grupo.nome || 'Grupo' }}</span>
+        @if (aba === 'chat') {
+          <span class="status-chat" [class.ao-vivo]="estadoChat === 'conectado'" role="status">
+            <span class="status-ponto"></span>
+            {{ estadoChat === 'conectado' ? 'Ao vivo' : estadoChat === 'conectando' ? 'Conectando...' : 'Reconectando...' }}
+          </span>
+        }
+      </span>
+    </ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="convidarPorEmail()" [disabled]="carregando">
+      <ion-button (click)="convidarPorEmail()" [disabled]="carregando" aria-label="Convidar amigo">
         <ion-icon name="person-add-outline" slot="icon-only"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+  <ion-toolbar class="toolbar-abas">
+    <ion-segment [value]="aba" (ionChange)="trocarAba($any($event))" mode="ios">
+      <ion-segment-button value="ranking">
+        <ion-label>Ranking</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="chat">
+        <ion-label>
+          Chat
+          @if (naoLidas > 0) { <span class="aba-badge">{{ naoLidas > 9 ? '9+' : naoLidas }}</span> }
+        </ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding" [class.conteudo-chat]="aba === 'chat'">
 
   @if (!carregando) {
-    <div class="codigo-card">
-      <ion-icon name="key-outline"></ion-icon>
-      <div>
-        <p class="codigo-label">Código de convite</p>
-        <p class="codigo-valor">{{ grupo.codigoConvite }}</p>
-      </div>
-    </div>
 
-    <h3 class="secao-titulo">
-      <ion-icon name="trophy-outline"></ion-icon>
-      Ranking de sequência
-    </h3>
-    <p class="secao-sub">Quem treina todo dia sobe no ranking. Não deixe a sequência quebrar!</p>
+    @if (aba === 'ranking') {
+      <div class="aba-ranking">
+        <button type="button" class="codigo-card" (click)="copiarCodigo()" aria-label="Copiar código de convite">
+          <span class="codigo-icone"><ion-icon name="key-outline"></ion-icon></span>
+          <span class="codigo-texto">
+            <span class="codigo-label">Código de convite</span>
+            <span class="codigo-valor">{{ grupo.codigoConvite }}</span>
+          </span>
+          <span class="codigo-copiar"><ion-icon name="copy-outline"></ion-icon> Copiar</span>
+        </button>
 
-    <ion-list>
-      @for (membro of grupo.ranking; track membro.usuarioId; let i = $index) {
-        <ion-item class="item-membro" [class.item-voce]="membro.usuarioId === usuarioId" detail="false">
-          <div class="posicao" slot="start">{{ i + 1 }}º</div>
-          <ion-label>
-            <h2 class="membro-nome">{{ membro.nome }}</h2>
-            <p class="membro-info">{{ membro.treinosNaSemana }} treino(s) nos últimos 7 dias</p>
-          </ion-label>
-          <div class="streak" slot="end">
-            <ion-icon name="flame-outline"></ion-icon>
-            <span>{{ membro.streakAtual }}</span>
-          </div>
-        </ion-item>
-      }
-    </ion-list>
+        <h3 class="secao-titulo">
+          <ion-icon name="trophy-outline"></ion-icon>
+          Ranking de sequência
+        </h3>
+        <p class="secao-sub">Quem treina todo dia sobe no ranking. Não deixe a sequência quebrar!</p>
 
-    <section class="chat-card">
-      <div class="chat-titulo">
-        <div>
-          <h3 class="secao-titulo">
-            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
-            Chat do grupo
-          </h3>
-          <p class="secao-sub">Compartilhe suas conquistas, converse e envie fotos.</p>
+        <div class="lista-ranking">
+          @for (membro of grupo.ranking; track membro.usuarioId; let i = $index) {
+            <div class="item-membro" [class.item-voce]="membro.usuarioId === usuarioId">
+              <div class="posicao" [class.pos-1]="i === 0" [class.pos-2]="i === 1" [class.pos-3]="i === 2">{{ i + 1 }}</div>
+              <div class="membro-corpo">
+                <h2 class="membro-nome">
+                  {{ membro.nome }}
+                  @if (membro.usuarioId === usuarioId) { <span class="tag-voce">você</span> }
+                </h2>
+                <p class="membro-info">{{ membro.treinosNaSemana }} {{ membro.treinosNaSemana === 1 ? 'treino' : 'treinos' }} nos últimos 7 dias</p>
+              </div>
+              <div class="streak" [class.streak-zero]="membro.streakAtual === 0" [attr.aria-label]="membro.streakAtual + ' dias de sequência'">
+                <ion-icon name="flame-outline"></ion-icon>
+                <span>{{ membro.streakAtual }}</span>
+              </div>
+            </div>
+          }
         </div>
       </div>
-
-      <div #listaChat class="chat-mensagens" role="log" aria-label="Mensagens do grupo" aria-live="polite">
+    } @else {
+      <div class="chat-mensagens" role="log" aria-label="Mensagens do grupo" aria-live="polite">
         @if (carregandoMensagens) {
           <div class="chat-estado">Carregando mensagens...</div>
         } @else if (erroChat && mensagens.length === 0) {
           <div class="chat-estado chat-erro">
-            Não foi possível atualizar o chat.
+            Não foi possível carregar o chat.
             <button type="button" (click)="carregarMensagens(true)">Tentar novamente</button>
           </div>
         } @else if (mensagens.length === 0) {
-          <div class="chat-estado">Ainda não há mensagens. Seja o primeiro a escrever.</div>
+          <div class="chat-estado">
+            <div class="vazio-icone-wrap"><ion-icon name="chatbubbles-outline"></ion-icon></div>
+            <strong>Nenhuma mensagem ainda</strong>
+            Comece a conversa e comemore seu treino de hoje.
+          </div>
         } @else {
-          @for (mensagem of mensagens; track mensagem.id) {
+          @for (mensagem of mensagens; track mensagem.id; let i = $index) {
+            @if (novoDia(i)) {
+              <div class="dia-separador"><span>{{ rotuloDia(mensagem.dataEnvio) }}</span></div>
+            }
             <div class="mensagem-linha" [class.minha-linha]="minhaMensagem(mensagem)">
+              @if (!minhaMensagem(mensagem)) {
+                <span class="mensagem-avatar" [class.avatar-oculto]="!mostrarAutor(i)" aria-hidden="true">{{ inicial(mensagem.autorNome) }}</span>
+              }
               <div class="mensagem-balao" [class.minha-mensagem]="minhaMensagem(mensagem)">
-                @if (!minhaMensagem(mensagem)) {
+                @if (mostrarAutor(i)) {
                   <span class="mensagem-autor">{{ mensagem.autorNome }}</span>
                 }
                 @if (mensagem.imagem) {
@@ -85,46 +115,49 @@
           }
         }
       </div>
+    }
 
-      @if (erroChat && mensagens.length > 0) {
-        <p class="aviso-chat" role="status">Sem atualização no momento. Tentando reconectar...</p>
-      }
-      @if (foto) {
-        <div class="foto-previa">
-          <img [src]="foto" alt="Foto selecionada para envio" />
-          <span>Foto pronta para enviar</span>
-          <ion-button fill="clear" (click)="foto = null" [disabled]="enviandoMensagem" aria-label="Remover foto">
-            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
-          </ion-button>
-        </div>
-      }
-      @if (preparandoFoto) { <p class="aviso-chat" role="status">Preparando foto...</p> }
-      <div class="chat-envio">
-        <input #arquivoFoto hidden type="file" accept="image/jpeg,image/png,image/webp" (change)="selecionarFoto($event)" />
-        <ion-button fill="clear" class="btn-foto" (click)="arquivoFoto.click()" [disabled]="enviandoMensagem || preparandoFoto" aria-label="Adicionar foto">
-          <ion-icon name="image-outline" slot="icon-only"></ion-icon>
-        </ion-button>
-        <ion-textarea
-          [(ngModel)]="novaMensagem"
-          [autoGrow]="true"
-          [maxlength]="1000"
-          [rows]="1"
-          placeholder="Escreva uma mensagem..."
-          [disabled]="enviandoMensagem"
-          aria-label="Nova mensagem">
-        </ion-textarea>
-        <ion-button
-          class="btn-enviar"
-          (click)="enviarMensagem()"
-          [disabled]="(!novaMensagem.trim() && !foto) || enviandoMensagem || preparandoFoto"
-          aria-label="Enviar mensagem">
-          <ion-icon name="send-outline" slot="icon-only"></ion-icon>
-        </ion-button>
-      </div>
-    </section>
   }
 
 </ion-content>
+
+@if (aba === 'chat' && !carregando) {
+  <ion-footer class="chat-rodape">
+    @if (foto) {
+      <div class="foto-previa">
+        <img [src]="foto" alt="Foto selecionada para envio" />
+        <span>Foto pronta para enviar</span>
+        <ion-button fill="clear" (click)="foto = null" [disabled]="enviandoMensagem" aria-label="Remover foto">
+          <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+        </ion-button>
+      </div>
+    }
+    @if (preparandoFoto) { <p class="aviso-chat" role="status">Preparando foto...</p> }
+    <div class="chat-envio">
+      <input #arquivoFoto hidden type="file" accept="image/jpeg,image/png,image/webp" (change)="selecionarFoto($event)" />
+      <ion-button fill="clear" class="btn-foto" (click)="arquivoFoto.click()" [disabled]="enviandoMensagem || preparandoFoto" aria-label="Adicionar foto">
+        <ion-icon name="image-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-textarea
+        [(ngModel)]="novaMensagem"
+        [autoGrow]="true"
+        [maxlength]="1000"
+        [rows]="1"
+        placeholder="Escreva uma mensagem..."
+        (keydown)="teclaNoCampo($any($event))"
+        aria-label="Nova mensagem">
+      </ion-textarea>
+      <ion-button
+        class="btn-enviar"
+        (click)="enviarMensagem()"
+        [disabled]="(!novaMensagem.trim() && !foto) || enviandoMensagem || preparandoFoto"
+        aria-label="Enviar mensagem">
+        <ion-icon name="send-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-footer>
+}
+
 <ion-modal class="modal-foto" [isOpen]="!!fotoAberta" (didDismiss)="fotoAberta = null">
   <ng-template>
     <ion-header>

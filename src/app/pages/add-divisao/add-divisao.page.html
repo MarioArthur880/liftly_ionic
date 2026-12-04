@@ -9,7 +9,6 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
 
-  <!-- Informações da divisão -->
   <div class="secao">
     <h3 class="secao-titulo">Informações da Divisão</h3>
     <form [formGroup]="formGroup">
@@ -32,7 +31,6 @@
     </form>
   </div>
 
-  <!-- Lista de exercícios adicionados -->
   <div class="secao">
     <h3 class="secao-titulo">
       Exercícios
@@ -73,14 +71,12 @@
     </ion-button>
   </div>
 
-  <!-- Botão salvar -->
   <ion-button expand="block" class="btn-salvar-final" (click)="salvar()" [disabled]="!formGroup.valid || salvando">
     {{ modoEdicao ? 'Salvar alterações' : 'Criar Divisão' }}
   </ion-button>
 
 </ion-content>
 
-<!-- Modal: Catálogo de Exercícios -->
 <ion-modal [isOpen]="modalAberto" (didDismiss)="fecharModal()" [breakpoints]="[0, 0.92]" [initialBreakpoint]="0.92">
   <ng-template>
     <ion-header>
@@ -98,7 +94,6 @@
 
     <ion-content class="modal-content ion-padding">
 
-      <!-- TELA 1: Busca e seleção -->
       @if (!exercicioSelecionado) {
 
         <ion-searchbar
@@ -109,7 +104,6 @@
           debounce="200">
         </ion-searchbar>
 
-        <!-- Chips de grupo muscular -->
         <div class="chips-grupos">
           @for (grupo of grupos; track grupo) {
             <ion-chip
@@ -142,7 +136,6 @@
 
       }
 
-      <!-- TELA 2: Configurar séries/reps/carga -->
       @if (exercicioSelecionado) {
 
         <div class="ex-selecionado-card">

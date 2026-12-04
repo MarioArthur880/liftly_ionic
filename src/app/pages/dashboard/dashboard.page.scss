@@ -1,206 +1,123 @@
-ion-content {
-  --background: var(--liftly-page-bg);
-}
-
-ion-toolbar {
-  --background: var(--liftly-surface);
-}
-
-.liftly-header-logo {
-  display: block;
-  width: auto;
-  height: 44px;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-.saudacao {
+.topo {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
+  padding: 0 16px;
 }
 
-.saudacao-sub {
-  font-size: 0.85rem;
-  color: var(--liftly-muted);
-  margin: 0 0 4px;
+.marca-pequena {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  box-shadow: none;
 }
 
-.saudacao-nome {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--liftly-text);
-  margin: 0;
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--liftly-radius-lg);
+  padding: 22px 20px 20px;
+  color: #fff;
+  background: var(--liftly-action);
+
 }
 
-.avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--liftly-surface-tint);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  ion-icon {
-    font-size: 1.4rem;
-    color: var(--liftly-primary);
-  }
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.stat-card {
-  background: var(--liftly-surface);
-  border-radius: 16px;
-  padding: 14px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
-}
-
-.stat-icon {
-  font-size: 1.3rem;
-  color: var(--liftly-primary);
-}
-
-.stat-valor {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--liftly-text);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 0.72rem;
-  color: var(--liftly-muted);
-  font-weight: 500;
-}
-
-.secao-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.secao-titulo {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--liftly-text);
-  margin: 0;
-}
-
-.ver-todos {
-  font-size: 0.85rem;
-  color: var(--liftly-primary);
+.hero-sub {
+  font-size: 0.88rem;
   font-weight: 600;
-  text-decoration: none;
-}
-
-.instrucao-escolha {
-  font-size: 0.82rem;
-  color: var(--liftly-subtext);
-  margin: 0 0 12px;
-}
-
-.card-treino {
-  background: var(--liftly-surface);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
-
-  &:active {
-    transform: scale(0.98);
-    box-shadow: 0 1px 4px var(--liftly-shadow);
-  }
-}
-
-.card-treino-esq {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-}
-
-.card-treino-icone {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--liftly-surface-tint);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  ion-icon {
-    font-size: 1.3rem;
-    color: var(--liftly-primary);
-  }
-}
-
-.card-treino-nome {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--liftly-text);
+  color: rgba(255, 255, 255, 0.82);
   margin: 0 0 2px;
 }
 
-.card-treino-info {
-  font-size: 0.8rem;
-  color: var(--liftly-primary);
-  margin: 0;
-  font-weight: 500;
+.hero-nome {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
 }
 
-.card-treino-desc {
-  font-size: 0.75rem;
-  color: var(--liftly-placeholder);
-  margin: 2px 0 0;
+.hero-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-valor { font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.hero-label { font-size: 0.72rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+
+.card-treino {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--liftly-surface);
+  border: 1px solid var(--liftly-border);
+  border-radius: var(--liftly-radius);
+  box-shadow: var(--liftly-card-shadow);
+  transition: transform 0.15s, border-color 0.15s;
+
+  &:active { transform: scale(0.985); border-color: var(--liftly-primary); }
+}
+
+.card-treino-icone {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--liftly-surface-tint);
+
+  ion-icon { font-size: 1.45rem; color: var(--liftly-primary); }
+}
+
+.card-treino-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-treino-nome {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--liftly-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-treino-info { font-size: 0.8rem; font-weight: 600; color: var(--liftly-accent-text); }
+.card-treino-desc { font-size: 0.78rem; color: var(--liftly-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .card-treino-play {
-  ion-icon {
-    font-size: 2rem;
-    color: var(--liftly-primary);
-  }
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--liftly-action);
+
+  ion-icon { font-size: 1.05rem; color: #fff; margin-left: 2px; }
 }
 
-.vazio-container {
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.vazio-icon {
-  font-size: 3rem;
-  color: var(--liftly-border);
-  display: block;
-  margin-bottom: 12px;
-}
-
-.vazio-texto {
-  color: var(--liftly-placeholder);
-  font-size: 0.9rem;
-  margin: 0 0 16px;
-}
-
-.btn-nova-divisao {
-  --background: var(--liftly-contrast-bg);
-  --color: var(--liftly-contrast-color);
-  --border-radius: 12px;
-  font-weight: 600;
-}
+.vazio-container { padding: 34px 22px; }
+.btn-vazio { margin-top: 16px; height: 48px; font-size: 0.92rem; }

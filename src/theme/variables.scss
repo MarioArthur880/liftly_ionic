@@ -1,4 +1,4 @@
-// Liftly Color Theme
+// Liftly — tokens de design
 :root {
   --ion-color-primary: #00B4D8;
   --ion-color-primary-rgb: 0, 180, 216;
@@ -17,177 +17,85 @@
   --ion-color-dark: #000000;
   --ion-color-dark-rgb: 0, 0, 0;
   --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
   --ion-color-dark-shade: #000000;
   --ion-color-dark-tint: #1a1a1a;
 
+  --ion-font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  // Marca
   --liftly-primary: #00B4D8;
+  --liftly-primary-strong: #0077B6;
+  --liftly-accent-text: #007A99;               // texto/links sobre fundo claro (contraste AA)
+  --liftly-action: #0087AB;                    // botões e destaques com texto branco
   --liftly-dark: #000000;
   --liftly-bg: #ffffff;
-  --liftly-page-bg: #f7f8fa;
+  --liftly-page-bg: #f3f6f9;
   --liftly-surface: #ffffff;
-  --liftly-surface-tint: #f0f9fc;
-  --liftly-text: #111111;
-  --liftly-label: #555555;
-  --liftly-subtext: #777777;
-  --liftly-muted: #888888;
-  --liftly-placeholder: #aaaaaa;
-  --liftly-border: #e8e8e8;
-  --liftly-input-bg: #f0f0f0;
-  --liftly-shadow: rgba(0, 0, 0, 0.06);
+  --liftly-surface-2: #f6f8fb;
+  --liftly-surface-tint: #e6f6fa;
+  --liftly-text: #0e1116;
+  --liftly-label: #4a5260;
+  --liftly-subtext: #5f6775;
+  --liftly-muted: #727b89;
+  --liftly-placeholder: #9aa2af;
+  --liftly-border: #e4e9ef;
+  --liftly-input-bg: #eef2f6;
+  --liftly-shadow: rgba(16, 32, 56, 0.07);
+  --liftly-card-shadow: 0 1px 2px rgba(16, 32, 56, 0.06);
 
   // Botão de contraste (preto no claro, branco no escuro)
-  --liftly-contrast-bg: #000000;
+  --liftly-contrast-bg: #0e1116;
   --liftly-contrast-color: #ffffff;
+
+  // Estados
+  --liftly-success: #1fa971;
+  --liftly-warning: #f0a020;
+  --liftly-danger: #e5484d;
+
+  // Forma e ritmo
+  --liftly-radius-sm: 10px;
+  --liftly-radius: 14px;
+  --liftly-radius-lg: 16px;
+
+  --ion-background-color: var(--liftly-page-bg);
+  --ion-text-color: var(--liftly-text);
+  --ion-toolbar-background: var(--liftly-page-bg);
+  --ion-item-background: var(--liftly-surface);
+  --ion-tab-bar-background: var(--liftly-surface);
 }
 
 // Paleta escura, aplicada via classe .ion-palette-dark no <html> (ThemeService)
 .ion-palette-dark {
   --liftly-primary: #00B4D8;
+  --liftly-accent-text: #3CCBE8;
+
   --liftly-dark: #ffffff;
   --liftly-bg: #101114;
-  --liftly-page-bg: #0b0c0e;
-  --liftly-surface: #1c1d21;
-  --liftly-surface-tint: #123039;
-  --liftly-text: #f2f2f2;
-  --liftly-label: #c7c7c7;
-  --liftly-subtext: #9a9a9a;
-  --liftly-muted: #8a8a8a;
-  --liftly-placeholder: #777777;
-  --liftly-border: #2c2d31;
-  --liftly-input-bg: #232428;
-  --liftly-shadow: rgba(0, 0, 0, 0.35);
+  --liftly-page-bg: #0a0b0f;
+  --liftly-surface: #15171c;
+  --liftly-surface-2: #1b1e25;
+  --liftly-surface-tint: #0f2d36;
+  --liftly-text: #f3f5f8;
+  --liftly-label: #c5cad3;
+  --liftly-subtext: #a0a7b3;
+  --liftly-muted: #8b93a1;
+  --liftly-placeholder: #6f7683;
+  --liftly-border: rgba(255, 255, 255, 0.08);
+  --liftly-input-bg: #1d2027;
+  --liftly-shadow: rgba(0, 0, 0, 0.4);
+  --liftly-card-shadow: none;
 
   --liftly-contrast-bg: #ffffff;
-  --liftly-contrast-color: #000000;
+  --liftly-contrast-color: #0a0b0f;
+
+  --liftly-success: #34d399;
+  --liftly-warning: #fbbf24;
+  --liftly-danger: #ff6b70;
 
   --ion-background-color: var(--liftly-page-bg);
   --ion-text-color: var(--liftly-text);
-}
-
-ion-content {
-  --ion-text-color: var(--liftly-text);
-}
-
-// Input standalone (ion-input direto, sem ion-item)
-ion-input.liftly-input {
-  --background: var(--liftly-input-bg);
-  --border-radius: 12px;
-  --padding-start: 16px;
-  --padding-end: 16px;
-  --padding-top: 14px;
-  --padding-bottom: 14px;
-  --color: var(--liftly-text);
-  --placeholder-color: var(--liftly-placeholder);
-  --highlight-color-focused: var(--liftly-primary);
-  --highlight-color-valid: var(--liftly-primary);
-  border-radius: 12px;
-  margin-bottom: 12px;
-  min-height: 58px;
-  color: var(--liftly-text);
-
-  // Label flutuante
-  &::part(label) {
-    color: var(--liftly-label);
-  }
-  &::part(floating-label) {
-    color: var(--liftly-label);
-  }
-}
-
-// Input dentro de ion-item
-ion-item.liftly-input {
-  --background: var(--liftly-input-bg);
-  --border-radius: 12px;
-  --padding-start: 16px;
-  --inner-padding-end: 16px;
-  --color: var(--liftly-text);
-  --border-color: transparent;
-  --highlight-color-focused: var(--liftly-primary);
-  margin-bottom: 12px;
-  border-radius: 12px;
-  overflow: hidden;
-
-  ion-label {
-    color: var(--liftly-label) !important;
-  }
-
-  ion-input {
-    --color: var(--liftly-text);
-    --placeholder-color: var(--liftly-placeholder);
-    color: var(--liftly-text);
-  }
-
-  ion-select {
-    --color: var(--liftly-text);
-    color: var(--liftly-text);
-  }
-}
-
-.titulo-app {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--liftly-primary);
-  letter-spacing: -0.5px;
-}
-
-.btn-primario {
-  --background: var(--liftly-contrast-bg);
-  --border-radius: 12px;
-  --color: var(--liftly-contrast-color);
-  font-weight: 600;
-  height: 52px;
-  margin-top: 16px;
-}
-
-.btn-secundario {
-  --background: transparent;
-  --border-radius: 12px;
-  --color: var(--liftly-contrast-bg);
-  --border-color: var(--liftly-contrast-bg);
-  --border-width: 1.5px;
-  --border-style: solid;
-  font-weight: 600;
-  height: 52px;
-  margin-top: 12px;
-}
-
-.btn-google {
-  --background: var(--liftly-surface);
-  --border-radius: 12px;
-  --color: var(--liftly-text);
-  --border-color: var(--liftly-border);
-  --border-width: 1.5px;
-  --border-style: solid;
-  --box-shadow: none;
-  height: 52px;
-  font-weight: 500;
-}
-
-.separador {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 0;
-  color: var(--liftly-subtext);
-  font-size: 0.85rem;
-
-  &::before, &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--liftly-border);
-  }
-}
-
-.link-acao {
-  color: var(--liftly-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.card-liftly {
-  --background: var(--liftly-surface);
-  border-radius: 16px;
-  margin: 8px 0;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
+  --ion-toolbar-background: var(--liftly-page-bg);
+  --ion-item-background: var(--liftly-surface);
+  --ion-tab-bar-background: var(--liftly-surface);
 }

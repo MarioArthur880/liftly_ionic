@@ -356,7 +356,6 @@ export class ExecutarTreinoPage implements OnInit, OnDestroy {
       error: () => {
         this.salvando = false;
         this.iniciarCronometro();
-        /* A notificação é exibida pelo interceptor da API. */
       }
     });
   }

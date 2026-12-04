@@ -1,18 +1,28 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding auth-pagina">
 
   <div class="auth-container">
 
-    <h1 class="auth-titulo">Sign In</h1>
-    <p class="auth-subtitulo">Acesse sua conta e gerencie seus treinos.</p>
+    <div class="auth-marca">
+      <span class="marca-linha">
+        <span class="marca-tile"><img src="assets/icon/liftly-mark-white.png" alt="" /></span>
+        <span class="marca-nome">Liftly</span>
+      </span>
+    </div>
+
+    <h1 class="auth-titulo">Entrar</h1>
+    <p class="auth-subtitulo">Acesse sua conta para ver seus treinos.</p>
 
     <ion-button expand="block" class="btn-google" fill="outline">
       <ion-icon name="logo-google" slot="start"></ion-icon>
-      Google
+      Continuar com Google
     </ion-button>
 
     <div class="separador">ou</div>
@@ -25,6 +35,7 @@
         formControlName="email"
         label="E-mail"
         label-placement="floating"
+        autocomplete="email"
         placeholder="seu@email.com">
       </ion-input>
 
@@ -33,16 +44,19 @@
         [type]="senhaVisivel ? 'text' : 'password'"
         formControlName="senha"
         label="Senha"
-        label-placement="floating">
+        label-placement="floating"
+        autocomplete="current-password">
         <ion-icon
           [name]="senhaVisivel ? 'eye-outline' : 'eye-off-outline'"
           slot="end"
           class="icone-olho"
+          role="button"
+          [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'"
           (click)="toggleSenha()">
         </ion-icon>
       </ion-input>
 
-      <div class="esqueceu-link ion-text-end">
+      <div class="esqueceu-link">
         <a routerLink="/esqueceu-senha" class="link-acao">Esqueceu a senha?</a>
       </div>
 
@@ -50,15 +64,15 @@
         type="submit"
         expand="block"
         class="btn-primario"
-        [disabled]="!formGroup.valid">
-        Entrar
+        [disabled]="!formGroup.valid || entrando">
+        @if (entrando) { <ion-spinner name="crescent"></ion-spinner> } @else { Entrar }
       </ion-button>
 
     </form>
 
     <p class="auth-rodape ion-text-center">
       Não tem conta?
-      <a routerLink="/cadastro" class="link-acao">Sign Up</a>
+      <a routerLink="/cadastro" class="link-acao">Criar conta</a>
     </p>
 
   </div>

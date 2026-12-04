@@ -9,6 +9,9 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
+/* Tipografia (empacotada no app, funciona offline) */
+@import "@fontsource-variable/inter/wght.css";
+
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -36,8 +39,176 @@
 @import '@ionic/angular/css/palettes/dark.class.css';
 /* @import "@ionic/angular/css/palettes/dark.system.css"; */
 
-/* Keep long labels and controls usable on narrow screens. */
-ion-button { text-transform: none; }
+
+/* ============================================================
+   Liftly — base visual compartilhada
+   ============================================================ */
+
+html, body { background: var(--liftly-page-bg); }
+body { -webkit-font-smoothing: antialiased; }
+
+ion-button { text-transform: none; letter-spacing: 0; }
 ion-item ion-label { min-width: 0; }
 ion-textarea, ion-input { min-width: 0; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--liftly-primary); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, ion-button:focus-visible {
+  outline: 2px solid var(--liftly-primary);
+  outline-offset: 3px;
+}
+
+/* Cabeçalhos: limpos, sem linha, título forte */
+ion-header ion-toolbar {
+  --background: var(--liftly-page-bg);
+  --border-width: 0;
+  --color: var(--liftly-text);
+  --min-height: 56px;
+}
+ion-header::after { display: none; }
+ion-header ion-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--liftly-text);
+}
+ion-back-button { --color: var(--liftly-text); }
+
+ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftly-text); }
+
+/* Cartões */
+.card-liftly {
+  background: var(--liftly-surface);
+  border: 1px solid var(--liftly-border);
+  border-radius: var(--liftly-radius);
+  box-shadow: var(--liftly-card-shadow);
+}
+
+/* Títulos de seção */
+.secao-header { display: flex; align-items: center; justify-content: space-between; margin: 26px 2px 12px; }
+.secao-header .secao-titulo { margin: 0; }
+.secao-titulo {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--liftly-text);
+  margin: 0 2px 12px;
+}
+.ver-todos { font-size: 0.85rem; font-weight: 700; color: var(--liftly-accent-text); text-decoration: none; }
+
+/* Estado vazio */
+.vazio-container {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 48px 28px; gap: 6px;
+}
+.vazio-icone-wrap {
+  width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px;
+  display: grid; place-items: center;
+  background: var(--liftly-surface-tint);
+  border: 1px solid var(--liftly-border);
+  ion-icon { font-size: 1.8rem; color: var(--liftly-primary); }
+}
+.vazio-titulo { font-size: 1.1rem; font-weight: 800; color: var(--liftly-text); margin: 0; }
+.vazio-texto { font-size: 0.9rem; line-height: 1.5; color: var(--liftly-subtext); margin: 0; max-width: 280px; }
+
+/* Botões */
+.btn-primario {
+  --background: var(--liftly-action);
+  --background-activated: var(--liftly-primary-strong);
+  --background-hover: var(--liftly-primary-strong);
+  --border-radius: 12px;
+  --color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  height: 50px;
+  margin-top: 16px;
+  letter-spacing: 0;
+  &[disabled] { --box-shadow: none; opacity: 0.45; }
+}
+.btn-secundario {
+  --background: transparent;
+  --border-radius: 12px;
+  --color: var(--liftly-text);
+  --border-color: var(--liftly-border);
+  --border-width: 1.5px;
+  --border-style: solid;
+  font-weight: 700;
+  height: 52px;
+  margin-top: 12px;
+}
+.btn-google {
+  --background: var(--liftly-surface);
+  --border-radius: 12px;
+  --color: var(--liftly-text);
+  --border-color: var(--liftly-border);
+  --border-width: 1.5px;
+  --border-style: solid;
+  --box-shadow: none;
+  height: 52px;
+  font-weight: 600;
+}
+
+/* Campos */
+ion-input.liftly-input {
+  --background: var(--liftly-input-bg);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --color: var(--liftly-text);
+  --placeholder-color: var(--liftly-placeholder);
+  --highlight-color-focused: var(--liftly-primary);
+  --highlight-color-valid: var(--liftly-primary);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  min-height: 58px;
+  color: var(--liftly-text);
+  border: 1.5px solid transparent;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  &.has-focus { border-color: var(--liftly-primary); }
+  &::part(label), &::part(floating-label) { color: var(--liftly-label); }
+}
+ion-item.liftly-input {
+  --background: var(--liftly-input-bg);
+  --border-radius: 14px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --color: var(--liftly-text);
+  --border-color: transparent;
+  --highlight-color-focused: var(--liftly-primary);
+  margin-bottom: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  ion-label { color: var(--liftly-label) !important; }
+  ion-input, ion-select { --color: var(--liftly-text); --placeholder-color: var(--liftly-placeholder); color: var(--liftly-text); }
+}
+
+.titulo-app { font-size: 2.2rem; font-weight: 800; color: var(--liftly-primary); letter-spacing: -0.5px; }
+
+.separador {
+  display: flex; align-items: center; gap: 12px; margin: 18px 0;
+  color: var(--liftly-subtext); font-size: 0.82rem; font-weight: 500;
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--liftly-border); }
+}
+.link-acao { color: var(--liftly-accent-text); font-weight: 700; text-decoration: none; cursor: pointer; }
+
+/* Telas de acesso (login, cadastro, recuperação) */
+.auth-pagina { --background: var(--liftly-page-bg); }
+.auth-container { max-width: 420px; margin: 0 auto; padding: 8px 4px 24px; }
+.auth-marca { display: flex; justify-content: center; margin: 4px 0 22px; img { height: 64px; width: auto; } }
+.auth-titulo { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; color: var(--liftly-text); margin: 0 0 8px; }
+.auth-subtitulo { font-size: 0.95rem; line-height: 1.5; color: var(--liftly-subtext); margin: 0 0 26px; }
+.auth-rodape { font-size: 0.92rem; color: var(--liftly-subtext); margin-top: 26px; }
+.icone-olho { color: var(--liftly-muted); cursor: pointer; font-size: 1.25rem; padding: 6px; }
+
+
+/* Alertas e toasts alinhados ao visual */
+ion-toast { --border-radius: 12px; }
+
+/* Marca: tile sólido + símbolo branco */
+.marca-tile {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--liftly-action);
+  img { width: 62%; height: 62%; object-fit: contain; }
+}
+.marca-linha { display: inline-flex; align-items: center; gap: 10px; }
+.marca-nome { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; color: var(--liftly-text); }

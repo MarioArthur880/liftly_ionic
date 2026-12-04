@@ -9,7 +9,6 @@ ion-toolbar {
 
 .btn-salvar { --color: var(--liftly-primary); font-size: 1.3rem; }
 
-// ── Seções ────────────────────────────────────────────
 .secao {
   background: var(--liftly-surface);
   border-radius: 18px;
@@ -37,7 +36,6 @@ ion-toolbar {
   font-weight: 700;
 }
 
-// ── Inputs ────────────────────────────────────────────
 ion-input.liftly-input, ion-textarea.liftly-input {
   --background: var(--liftly-input-bg);
   --border-radius: 12px;
@@ -59,7 +57,6 @@ ion-input.liftly-input, ion-textarea.liftly-input {
   gap: 8px;
 }
 
-// ── Lista exercícios adicionados ──────────────────────
 .lista-exercicios { background: transparent; padding: 0; }
 
 .item-exercicio {
@@ -105,15 +102,15 @@ ion-input.liftly-input, ion-textarea.liftly-input {
 }
 
 .btn-salvar-final {
-  --background: var(--liftly-contrast-bg);
+  --background: var(--liftly-action);
   --border-radius: 14px;
-  --color: var(--liftly-contrast-color);
+  --color: #fff;
   font-weight: 700;
   height: 52px;
   margin-bottom: 32px;
+  &[disabled] { --box-shadow: none; opacity: 0.45; }
 }
 
-// ── Modal ─────────────────────────────────────────────
 .modal-titulo { font-weight: 700; font-size: 0.95rem; }
 
 .modal-content { --background: var(--liftly-page-bg); }
@@ -193,7 +190,6 @@ ion-input.liftly-input, ion-textarea.liftly-input {
   p { color: var(--liftly-placeholder); font-size: 0.85rem; }
 }
 
-// ── Tela de configuração ──────────────────────────────
 .ex-selecionado-card {
   background: var(--liftly-surface);
   border-radius: 16px;
@@ -253,8 +249,8 @@ ion-input.liftly-input, ion-textarea.liftly-input {
 }
 
 .btn-confirmar {
-  --background: var(--liftly-contrast-bg);
-  --color: var(--liftly-contrast-color);
+  --background: var(--liftly-action);
+  --color: #fff;
   --border-radius: 12px;
   height: 50px;
   font-weight: 700;

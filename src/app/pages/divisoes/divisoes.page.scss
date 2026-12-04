@@ -1,123 +1,58 @@
-ion-content {
-  --background: var(--liftly-page-bg);
-}
-
-ion-toolbar {
-  --background: var(--liftly-surface);
-
-  ion-title {
-    font-weight: 700;
-    color: var(--liftly-text);
-  }
-}
-
 .instrucao {
-  font-size: 0.8rem;
-  color: var(--liftly-placeholder);
-  margin: 0 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--liftly-subtext);
+  margin: 0 2px 14px;
+
+  ion-icon { font-size: 1.05rem; color: var(--liftly-primary); }
 }
 
-ion-list {
-  background: transparent;
-  padding: 0;
-}
+ion-list { background: transparent; padding: 0; }
 
 ion-item-sliding {
-  margin-bottom: 10px;
-  border-radius: 16px;
+  margin-bottom: 12px;
+  border-radius: var(--liftly-radius);
   overflow: hidden;
+  border: 1px solid var(--liftly-border);
+  box-shadow: var(--liftly-card-shadow);
 }
 
 .item-divisao {
   --background: var(--liftly-surface);
-  --border-radius: 16px;
-  --padding-start: 12px;
-  --inner-padding-end: 12px;
-  --min-height: 72px;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  --min-height: 76px;
+  --border-width: 0;
 }
 
 .divisao-icone-wrap {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
   background: var(--liftly-surface-tint);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 4px;
+  margin-inline-end: 14px;
 
-  ion-icon {
-    font-size: 1.4rem;
-    color: var(--liftly-primary);
-  }
+  ion-icon { font-size: 1.45rem; color: var(--liftly-primary); }
 }
 
-.divisao-nome {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--liftly-text);
-  margin-bottom: 2px;
-}
-
-.divisao-info {
-  font-size: 0.8rem;
-  color: var(--liftly-muted);
-  margin: 0;
-}
-
-.divisao-desc {
-  font-size: 0.78rem;
-  color: var(--liftly-placeholder);
-  margin: 2px 0 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.divisao-nome { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; color: var(--liftly-text); margin: 0 0 2px; }
+.divisao-info { font-size: 0.8rem; font-weight: 600; color: var(--liftly-accent-text); margin: 0; }
+.divisao-desc { font-size: 0.78rem; color: var(--liftly-muted); margin: 2px 0 0; }
 
 .badge-exercicios {
-  --background: var(--liftly-primary);
-  --color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: 20px;
-  padding: 4px 10px;
+  --background: var(--liftly-surface-tint);
+  --color: var(--liftly-accent-text);
+  min-width: 28px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-weight: 800;
 }
 
-ion-item-option {
-  font-weight: 600;
-}
-
-.vazio-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 60vh;
-  text-align: center;
-  padding: 20px;
-}
-
-.vazio-icon {
-  font-size: 4rem;
-  color: var(--liftly-border);
-  margin-bottom: 16px;
-}
-
-.vazio-titulo {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--liftly-text);
-  margin: 0 0 8px;
-}
-
-.vazio-texto {
-  font-size: 0.9rem;
-  color: var(--liftly-placeholder);
-  line-height: 1.5;
-  margin: 0;
-}
-
-ion-fab-button {
-  --box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+.fab-liftly {
+  --background: var(--liftly-action);
+  --color: #fff;
 }

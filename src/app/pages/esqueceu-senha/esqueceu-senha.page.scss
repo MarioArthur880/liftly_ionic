@@ -28,7 +28,6 @@ ion-toolbar {
   line-height: 1.4;
 }
 
-// usa ion-item, então precisa de tratamento diferente
 ion-item.liftly-input {
   --background: var(--liftly-input-bg);
   --border-radius: 12px;

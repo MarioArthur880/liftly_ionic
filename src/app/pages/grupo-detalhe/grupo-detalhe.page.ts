@@ -1,21 +1,27 @@
-import { Component, ElementRef, ViewChild, OnDestroy, OnInit } from '@angular/core';
+import { Component, ViewChild, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import {
   IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton,
-  IonIcon, IonBackButton, IonList, IonItem, IonLabel, IonTextarea, IonModal
+  IonIcon, IonBackButton, IonTextarea, IonModal, IonFooter, IonSegment, IonSegmentButton, IonLabel
 } from '@ionic/angular/standalone';
 import { AlertController, ToastController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
 import { addIcons } from 'ionicons';
-import { personAddOutline, keyOutline, flameOutline, trophyOutline, chatbubbleEllipsesOutline, sendOutline, imageOutline, closeOutline } from 'ionicons/icons';
+import {
+  personAddOutline, keyOutline, flameOutline, trophyOutline, chatbubbleEllipsesOutline,
+  sendOutline, imageOutline, closeOutline, copyOutline, chatbubblesOutline
+} from 'ionicons/icons';
 
 import { GrupoDetalheModel } from '../../model/grupo.model';
 import { MensagemModel } from '../../model/mensagem.model';
 import { AuthService } from '../../services/auth.service';
 import { GrupoService } from '../../services/grupo.service';
 import { novaChaveEnvio } from '../../services/envio-key';
-import { ChatService } from '../../services/chat.service';
+import { ChatService, ChatEstado } from '../../services/chat.service';
+
+type Aba = 'ranking' | 'chat';
 
 @Component({
   selector: 'app-grupo-detalhe',
@@ -23,29 +29,32 @@ import { ChatService } from '../../services/chat.service';
   styleUrls: ['./grupo-detalhe.page.scss'],
   standalone: true,
   imports: [
-    IonModal, IonTextarea, IonLabel, IonItem, IonList, IonIcon, IonButton, IonButtons,
+    IonModal, IonTextarea, IonIcon, IonButton, IonButtons, IonFooter, IonSegment, IonSegmentButton, IonLabel,
     IonBackButton, IonTitle, IonContent, IonHeader, IonToolbar,
     CommonModule, FormsModule
   ]
 })
-export class GrupoDetalhePage implements OnInit, OnDestroy {
+export class GrupoDetalhePage implements OnDestroy {
 
   grupo: GrupoDetalheModel = new GrupoDetalheModel();
   usuarioId = '';
   grupoId = '';
   carregando = true;
+  aba: Aba = 'ranking';
   mensagens: MensagemModel[] = [];
   novaMensagem = '';
   foto: string | null = null;
   preparandoFoto = false;
   fotoAberta: string | null = null;
-  @ViewChild('listaChat') listaChat?: ElementRef<HTMLDivElement>;
-  private envioPendente: { texto: string; imagem: string | null; chave: string } | null = null;
   carregandoMensagens = true;
   atualizandoMensagens = false;
   enviandoMensagem = false;
   erroChat = false;
-  private intervaloChat: ReturnType<typeof setInterval> | null = null;
+  naoLidas = 0;
+  estadoChat: ChatEstado = 'desconectado';
+  @ViewChild(IonContent) conteudo?: IonContent;
+  private envioPendente: { texto: string; imagem: string | null; chave: string } | null = null;
+  private inscricoes = new Subscription();
 
   constructor(
     private route: ActivatedRoute,
@@ -59,25 +68,24 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
       'person-add-outline': personAddOutline, 'key-outline': keyOutline,
       'flame-outline': flameOutline, 'trophy-outline': trophyOutline,
       'chatbubble-ellipses-outline': chatbubbleEllipsesOutline,
-      'send-outline': sendOutline, 'image-outline': imageOutline, 'close-outline': closeOutline
+      'send-outline': sendOutline, 'image-outline': imageOutline, 'close-outline': closeOutline,
+      'copy-outline': copyOutline, 'chatbubbles-outline': chatbubblesOutline
     });
   }
-
-  ngOnInit() {}
 
   ionViewWillEnter() {
     this.usuarioId = this.authService.obterSessao().id;
     this.grupoId = this.route.snapshot.paramMap.get('id') || '';
     this.carregar();
-    this.iniciarAtualizacaoChat();
+    this.abrirChatAoVivo();
   }
 
   ionViewWillLeave() {
-    this.pararAtualizacaoChat();
+    this.fecharChatAoVivo();
   }
 
   ngOnDestroy() {
-    this.pararAtualizacaoChat();
+    this.fecharChatAoVivo();
   }
 
   carregar() {
@@ -91,9 +99,36 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
       },
       error: () => {
         this.carregando = false;
-        /* A notificação é exibida pelo interceptor da API. */
       }
     });
+  }
+
+
+  private abrirChatAoVivo() {
+    this.fecharChatAoVivo();
+    this.inscricoes = new Subscription();
+    this.inscricoes.add(this.chatService.estado$.subscribe(estado => this.estadoChat = estado));
+    this.inscricoes.add(this.chatService.mensagens$.subscribe(mensagem => this.aoReceberMensagem(mensagem)));
+    this.inscricoes.add(this.chatService.reconectado$.subscribe(() => this.carregarMensagens(false)));
+    this.chatService.entrar(this.grupoId);
+  }
+
+  private fecharChatAoVivo() {
+    this.fotoAberta = null;
+    this.inscricoes.unsubscribe();
+    this.chatService.sair();
+  }
+
+  private async aoReceberMensagem(mensagem: MensagemModel) {
+    if (mensagem.grupoId !== this.grupoId) return;
+    const proprio = this.minhaMensagem(mensagem);
+    const pertoDoFim = await this.pertoDoFim();
+    this.mesclarMensagens([mensagem]);
+    if (this.aba === 'chat') {
+      if (pertoDoFim || proprio) this.rolarChat();
+    } else if (!proprio) {
+      this.naoLidas++;
+    }
   }
 
   carregarMensagens(exibirLoading = false) {
@@ -101,11 +136,10 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
     this.atualizandoMensagens = true;
     if (exibirLoading) this.carregandoMensagens = true;
     this.chatService.listar(this.grupoId).subscribe({
-      next: mensagens => {
-        const lista = this.listaChat?.nativeElement;
-        const pertoDoFim = !lista || lista.scrollHeight - lista.scrollTop - lista.clientHeight < 80;
+      next: async mensagens => {
+        const pertoDoFim = await this.pertoDoFim();
         this.mesclarMensagens(mensagens);
-        if (pertoDoFim || exibirLoading) this.rolarChat();
+        if (this.aba === 'chat' && (pertoDoFim || exibirLoading)) this.rolarChat();
         this.erroChat = false;
         this.carregandoMensagens = false;
         this.atualizandoMensagens = false;
@@ -135,16 +169,22 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
         this.mesclarMensagens([mensagem]);
         this.foto = null;
         this.envioPendente = null;
-        this.rolarChat();
         this.novaMensagem = '';
         this.enviandoMensagem = false;
         this.erroChat = false;
+        this.rolarChat();
       },
       error: () => {
         this.enviandoMensagem = false;
-        /* A notificação é exibida pelo interceptor da API. */
       }
     });
+  }
+
+  teclaNoCampo(evento: KeyboardEvent) {
+    if (evento.key === 'Enter' && !evento.shiftKey && !evento.isComposing && window.matchMedia('(hover: hover)').matches) {
+      evento.preventDefault();
+      this.enviarMensagem();
+    }
   }
 
   private mesclarMensagens(novas: MensagemModel[]) {
@@ -154,11 +194,69 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
     ).slice(-100);
   }
 
+  private async pertoDoFim(): Promise<boolean> {
+    if (!this.conteudo || this.aba !== 'chat') return true;
+    const el = await this.conteudo.getScrollElement();
+    return el.scrollHeight - el.scrollTop - el.clientHeight < 140;
+  }
+
   private rolarChat() {
-    requestAnimationFrame(() => {
-      const lista = this.listaChat?.nativeElement;
-      if (lista) lista.scrollTop = lista.scrollHeight;
-    });
+    requestAnimationFrame(() => setTimeout(() => this.conteudo?.scrollToBottom(220), 0));
+  }
+
+  trocarAba(evento: CustomEvent) {
+    const valor = evento.detail.value as Aba;
+    if (valor !== 'ranking' && valor !== 'chat') return;
+    this.aba = valor;
+    if (valor === 'chat') {
+      this.naoLidas = 0;
+      this.rolarChat();
+    }
+  }
+
+
+  mostrarAutor(indice: number): boolean {
+    const atual = this.mensagens[indice];
+    if (this.minhaMensagem(atual)) return false;
+    const anterior = this.mensagens[indice - 1];
+    return !anterior || anterior.autorId !== atual.autorId || this.novoDia(indice);
+  }
+
+  novoDia(indice: number): boolean {
+    const anterior = this.mensagens[indice - 1];
+    if (!anterior) return true;
+    return new Date(anterior.dataEnvio).toDateString() !== new Date(this.mensagens[indice].dataEnvio).toDateString();
+  }
+
+  rotuloDia(data: string): string {
+    const valor = new Date(data);
+    const hoje = new Date();
+    const ontem = new Date();
+    ontem.setDate(hoje.getDate() - 1);
+    if (valor.toDateString() === hoje.toDateString()) return 'Hoje';
+    if (valor.toDateString() === ontem.toDateString()) return 'Ontem';
+    return valor.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+  }
+
+  inicial(nome: string): string {
+    return (nome || '?').trim().charAt(0).toUpperCase();
+  }
+
+  minhaMensagem(mensagem: MensagemModel): boolean {
+    return mensagem.autorId === this.usuarioId;
+  }
+
+  formatarHora(data: string): string {
+    return new Date(data).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  async copiarCodigo() {
+    try {
+      await navigator.clipboard.writeText(this.grupo.codigoConvite);
+      this.exibirMensagem('Código copiado!');
+    } catch {
+      this.exibirMensagem(`Código: ${this.grupo.codigoConvite}`);
+    }
   }
 
   async selecionarFoto(event: Event) {
@@ -197,30 +295,6 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
     }
   }
 
-  minhaMensagem(mensagem: MensagemModel): boolean {
-    return mensagem.autorId === this.usuarioId;
-  }
-
-  formatarHora(data: string): string {
-    const valor = new Date(data);
-    const hoje = new Date();
-    const mesmaData = valor.toDateString() === hoje.toDateString();
-    return valor.toLocaleString('pt-BR', mesmaData
-      ? { hour: '2-digit', minute: '2-digit' }
-      : { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  }
-
-  private iniciarAtualizacaoChat() {
-    this.pararAtualizacaoChat();
-    this.intervaloChat = setInterval(() => this.carregarMensagens(false), 5000);
-  }
-
-  private pararAtualizacaoChat() {
-    this.fotoAberta = null;
-    if (this.intervaloChat) clearInterval(this.intervaloChat);
-    this.intervaloChat = null;
-  }
-
   async convidarPorEmail() {
     const alert = await this.alertController.create({
       header: 'Convidar amigo',
@@ -238,8 +312,7 @@ export class GrupoDetalhePage implements OnInit, OnDestroy {
             }
             this.grupoService.convidar(this.grupo.id, email, this.usuarioId).subscribe({
               next: () => this.exibirMensagem('Convite enviado!'),
-              error: (erro) => {
-                /* A notificação é exibida pelo interceptor da API. */
+              error: () => {
               }
             });
             return true;

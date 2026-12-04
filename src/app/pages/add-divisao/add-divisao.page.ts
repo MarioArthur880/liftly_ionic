@@ -36,7 +36,6 @@ export class AddDivisaoPage implements OnInit {
   modoEdicao = false;
   salvando = false;
 
-  // Modal de seleção de exercício
   modalAberto = false;
   termoBusca = '';
   grupoFiltro = '';
@@ -44,7 +43,6 @@ export class AddDivisaoPage implements OnInit {
   resultadosBusca: ExercicioCatalogoModel[] = [];
   grupos: string[] = [];
 
-  // Form de configuração (séries/reps/carga) após selecionar
   formConfig: FormGroup;
 
   constructor(
@@ -200,7 +198,7 @@ export class AddDivisaoPage implements OnInit {
         this.exibirMensagem(this.modoEdicao ? 'Divisão atualizada!' : 'Divisão criada!');
         this.navController.navigateBack('/tabs/divisoes');
       },
-      error: () => { this.salvando = false; /* A notificação é exibida pelo interceptor da API. */ }
+      error: () => { this.salvando = false;}
     });
   }
 

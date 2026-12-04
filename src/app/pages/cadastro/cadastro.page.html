@@ -1,18 +1,28 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding auth-pagina">
 
   <div class="auth-container">
 
-    <h1 class="auth-titulo">Sign Up</h1>
-    <p class="auth-subtitulo">Crie sua conta e comece a registrar seus treinos.</p>
+    <div class="auth-marca">
+      <span class="marca-linha">
+        <span class="marca-tile"><img src="assets/icon/liftly-mark-white.png" alt="" /></span>
+        <span class="marca-nome">Liftly</span>
+      </span>
+    </div>
+
+    <h1 class="auth-titulo">Criar conta</h1>
+    <p class="auth-subtitulo">Preencha os dados abaixo para começar.</p>
 
     <ion-button expand="block" class="btn-google" fill="outline">
       <ion-icon name="logo-google" slot="start"></ion-icon>
-      Google
+      Continuar com Google
     </ion-button>
 
     <div class="separador">ou</div>
@@ -25,6 +35,7 @@
         formControlName="nome"
         label="Nome"
         label-placement="floating"
+        autocomplete="name"
         placeholder="Seu nome">
       </ion-input>
 
@@ -34,6 +45,7 @@
         formControlName="email"
         label="E-mail"
         label-placement="floating"
+        autocomplete="email"
         placeholder="seu@email.com">
       </ion-input>
 
@@ -42,11 +54,14 @@
         [type]="senhaVisivel ? 'text' : 'password'"
         formControlName="senha"
         label="Senha"
-        label-placement="floating">
+        label-placement="floating"
+        autocomplete="new-password">
         <ion-icon
           [name]="senhaVisivel ? 'eye-outline' : 'eye-off-outline'"
           slot="end"
           class="icone-olho"
+          role="button"
+          [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'"
           (click)="toggleSenha()">
         </ion-icon>
       </ion-input>
@@ -69,14 +84,14 @@
         expand="block"
         class="btn-primario"
         [disabled]="!formGroup.valid">
-        Criar Conta
+        Criar conta
       </ion-button>
 
     </form>
 
     <p class="auth-rodape ion-text-center">
       Já tem conta?
-      <a routerLink="/login" class="link-acao">Sign In</a>
+      <a routerLink="/login" class="link-acao">Entrar</a>
     </p>
 
   </div>

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import {
   IonContent, IonHeader, IonToolbar, IonButton,
-  IonInput, IonIcon
+  IonInput, IonIcon, IonButtons, IonBackButton, IonSpinner
 } from '@ionic/angular/standalone';
 import { ToastController, NavController } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
@@ -18,7 +18,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./login.page.scss'],
   standalone: true,
   imports: [
-    IonIcon, IonInput, IonButton,
+    IonIcon, IonInput, IonButton, IonButtons, IonBackButton, IonSpinner,
     IonContent, IonHeader, IonToolbar,
     CommonModule, ReactiveFormsModule, RouterModule
   ]
@@ -27,6 +27,7 @@ export class LoginPage {
 
   formGroup: FormGroup;
   senhaVisivel = false;
+  entrando = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -42,10 +43,15 @@ export class LoginPage {
   }
 
   autenticar() {
+    if (this.entrando) return;
     const { email, senha } = this.formGroup.value;
+    this.entrando = true;
     this.authService.autenticar(email, senha).subscribe({
-      next: () => this.navController.navigateRoot('/tabs/dashboard'),
-      error: () => {}
+      next: () => {
+        this.entrando = false;
+        this.navController.navigateRoot('/tabs/dashboard');
+      },
+      error: () => { this.entrando = false; }
     });
   }
 

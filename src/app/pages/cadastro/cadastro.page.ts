@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import {
   IonContent, IonHeader, IonToolbar, IonButton,
-  IonInput, IonIcon, IonCheckbox
+  IonInput, IonIcon, IonCheckbox, IonButtons, IonBackButton
 } from '@ionic/angular/standalone';
 import { ToastController, NavController } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
@@ -19,7 +19,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./cadastro.page.scss'],
   standalone: true,
   imports: [
-    IonCheckbox, IonIcon, IonInput, IonButton,
+    IonCheckbox, IonIcon, IonInput, IonButton, IonButtons, IonBackButton,
     IonContent, IonHeader, IonToolbar,
     CommonModule, ReactiveFormsModule, FormsModule, RouterModule
   ]
@@ -60,7 +60,6 @@ export class CadastroPage {
         this.navController.navigateRoot('/login');
       },
       error: (erro) => {
-        /* A notificação é exibida pelo interceptor da API. */
       }
     });
   }

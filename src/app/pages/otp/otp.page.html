@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/esqueceu-senha" text=""></ion-back-button>
@@ -6,18 +6,20 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding auth-pagina">
 
   <div class="auth-container">
 
-    <h1 class="auth-titulo">Enter OTP</h1>
-    <p class="auth-subtitulo">Digite o código de verificação que enviamos para o seu e-mail ou telefone.</p>
+    <h1 class="auth-titulo">Código de verificação</h1>
+    <p class="auth-subtitulo">Digite o código de 5 dígitos que enviamos para o seu e-mail.</p>
 
     <div class="otp-row">
       @for (digito of digitos; track $index) {
         <ion-input
           [id]="'otp-' + $index"
           class="otp-box"
+          inputmode="numeric"
+          [attr.aria-label]="'Dígito ' + ($index + 1)"
           type="number"
           maxlength="1"
           [(ngModel)]="digitos[$index]"
@@ -28,12 +30,12 @@
     </div>
 
     <ion-button expand="block" class="btn-primario" (click)="trocarSenha()">
-      Trocar senha
+      Confirmar código
     </ion-button>
 
-    <p class="reenvio ion-text-center">
-      Não recebeu o OTP?
-      <span class="link-acao" (click)="reenviar()">Reenviar OTP</span>
+    <p class="auth-rodape ion-text-center">
+      Não recebeu o código?
+      <a class="link-acao" role="button" tabindex="0" (click)="reenviar()" (keyup.enter)="reenviar()">Reenviar</a>
     </p>
 
   </div>

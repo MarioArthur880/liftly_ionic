@@ -25,7 +25,6 @@ export function apiErrorMessage(error: HttpErrorResponse, url: string): string {
   }
 }
 
-// A única notificação de erro HTTP, inclusive para buscas e carregamentos.
 export const apiErrorInterceptor: HttpInterceptorFn = (req, next) => {
   const notifications = inject(ApiErrorNotificationService);
   return next(req).pipe(catchError((error: HttpErrorResponse) => {

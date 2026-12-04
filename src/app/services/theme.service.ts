@@ -13,7 +13,6 @@ export class ThemeService {
 
   obterPreferencia(): TemaPreferencia {
     const preferencia = localStorage.getItem(TEMA_KEY);
-    // New users and the former system preference start in dark mode.
     return preferencia === 'claro' ? 'claro' : 'escuro';
   }
 

@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
     <ion-title>Histórico</ion-title>
   </ion-toolbar>
@@ -8,16 +8,15 @@
 
   @if (historico.length === 0) {
     <div class="vazio-container">
-      <ion-icon name="time-outline" class="vazio-icon"></ion-icon>
-      <h3>Sem registros ainda</h3>
-      <p>Inicie um treino na tela inicial para ele aparecer aqui.</p>
+      <div class="vazio-icone-wrap"><ion-icon name="time-outline"></ion-icon></div>
+      <h3 class="vazio-titulo">Sem registros ainda</h3>
+      <p class="vazio-texto">Inicie um treino na tela inicial para ele aparecer aqui.</p>
     </div>
   } @else {
 
+    <div >
     @for (sessao of historico; track sessao.id) {
       <div class="card-sessao">
-
-        <!-- Cabeçalho da sessão -->
         <div class="sessao-topo">
           <div class="sessao-icone">
             <ion-icon name="barbell-outline"></ion-icon>
@@ -32,7 +31,6 @@
           </div>
         </div>
 
-        <!-- Stats resumidas -->
         <div class="sessao-stats">
           <div class="stat-item">
             <span class="stat-num">{{ totalSeriesFeitas(sessao) }}</span>
@@ -50,7 +48,6 @@
           </div>
         </div>
 
-        <!-- Barra de progresso da sessão -->
         <div class="sessao-barra">
           <div
             class="sessao-barra-fill"
@@ -58,18 +55,16 @@
           </div>
         </div>
 
-        <!-- Botão expandir/recolher -->
-        <button class="btn-expandir" (click)="toggleExpandir(sessao.id)">
-          {{ estaExpandido(sessao.id) ? '▲ Recolher exercícios' : '▼ Ver exercícios e séries' }}
+        <button type="button" class="btn-expandir" (click)="toggleExpandir(sessao.id)" [attr.aria-expanded]="estaExpandido(sessao.id)">
+          {{ estaExpandido(sessao.id) ? 'Recolher exercícios' : 'Ver exercícios e séries' }}
+          <ion-icon [name]="estaExpandido(sessao.id) ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
         </button>
 
-        <!-- Detalhes dos exercícios (expandível) -->
         @if (estaExpandido(sessao.id)) {
           <div class="exercicios-detalhe">
             @for (ex of sessao.exercicios; track ex.exercicioId) {
               <div class="ex-bloco" [class.ex-completo]="exCompleto(ex)">
 
-                <!-- Nome e resultado do exercício -->
                 <div class="ex-cabecalho">
                   <div class="ex-status-dot" [class.dot-verde]="exCompleto(ex)" [class.dot-amarelo]="!exCompleto(ex) && seriesFeitasEx(ex) > 0" [class.dot-cinza]="seriesFeitasEx(ex) === 0"></div>
                   <div class="ex-info">
@@ -87,12 +82,11 @@
                   </div>
                 </div>
 
-                <!-- Chips individuais de cada série -->
                 <div class="series-chips-historico">
                   @for (feita of ex.seriesFeitas; track $index) {
                     <div class="chip-hist" [class.chip-hist-feita]="feita" [class.chip-hist-nao]="!feita">
                       <span class="chip-hist-num">{{ $index + 1 }}</span>
-                      <span class="chip-hist-status">{{ feita ? '✓' : '✗' }}</span>
+                      <span class="chip-hist-status">{{ feita ? '✓' : '–' }}</span>
                     </div>
                   }
                 </div>
@@ -104,6 +98,7 @@
 
       </div>
     }
+    </div>
   }
 
 </ion-content>

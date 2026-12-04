@@ -13,7 +13,6 @@ ion-toolbar {
   padding-right: 8px;
 }
 
-/* ── Progresso geral ── */
 .progresso-container {
   background: var(--liftly-surface);
   border-radius: 16px;
@@ -50,12 +49,11 @@ ion-toolbar {
 
 .progresso-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--liftly-primary), #023E8A);
+  background: var(--liftly-primary);
   border-radius: 99px;
   transition: width 0.3s ease;
 }
 
-/* ── Cards de exercício ── */
 .exercicios-lista {
   display: flex;
   flex-direction: column;
@@ -76,7 +74,6 @@ ion-toolbar {
   }
 }
 
-/* ── Cabeçalho do exercício ── */
 .exercicio-header {
   display: flex;
   justify-content: space-between;
@@ -132,7 +129,6 @@ ion-toolbar {
   margin: 0 0 14px;
 }
 
-/* ── Chips de série ── */
 .series-chips {
   display: flex;
   flex-wrap: wrap;
@@ -199,7 +195,6 @@ ion-toolbar {
   line-height: 1;
 }
 
-/* ── Footer ── */
 .footer-acao ion-toolbar {
   --background: var(--liftly-surface);
   padding: 8px 16px 8px;
@@ -207,9 +202,9 @@ ion-toolbar {
 }
 
 .btn-finalizar {
-  --background: var(--liftly-contrast-bg);
+  --background: var(--liftly-action);
   --border-radius: 14px;
-  --color: var(--liftly-contrast-color);
+  --color: #fff;
   font-weight: 700;
   height: 52px;
 }

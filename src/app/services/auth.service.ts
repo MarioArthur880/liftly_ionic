@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { AuthResponseModel, UsuarioModel } from '../model/usuario.model';
 import { environment } from '../../environments/environment';
+import { NotificacaoService } from './notificacao.service';
 
 export const SESSAO_KEY = 'liftly_usuario';
 export const TOKEN_KEY = 'liftly_token';
@@ -10,12 +11,16 @@ export const TOKEN_KEY = 'liftly_token';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private apiUrl = environment.apiUrl;
+  private notificacao = inject(NotificacaoService);
 
   constructor(private http: HttpClient) {}
 
   autenticar(email: string, senha: string): Observable<AuthResponseModel> {
     return this.http.post<AuthResponseModel>(`${this.apiUrl}/auth/login`, { email, senha })
-      .pipe(tap(resposta => this.salvarSessao(resposta.usuario, resposta.token)));
+      .pipe(tap(resposta => {
+        this.salvarSessao(resposta.usuario, resposta.token);
+        void this.notificacao.ativar(resposta.usuario.nome);
+      }));
   }
 
   cadastrar(usuario: UsuarioModel): Observable<UsuarioModel> {
@@ -75,6 +80,7 @@ export class AuthService {
   }
 
   limparSessao(): void {
+    void this.notificacao.desativar();
     sessionStorage.removeItem(SESSAO_KEY);
     sessionStorage.removeItem(TOKEN_KEY);
   }

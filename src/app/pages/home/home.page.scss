@@ -1,5 +1,6 @@
 ion-content.home-content {
-  --background: #000000;
+  --background: #0b0d10;
+  --color: #fff;
 }
 
 .home-wrapper {
@@ -7,55 +8,60 @@ ion-content.home-content {
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
-  padding: 60px 28px 48px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(48px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
 }
 
-.logo-box {
+.home-hero {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  text-align: center;
 }
 
-.liftly-logo {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  margin-bottom: 8px;
+.logo-tile {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--liftly-action);
+  margin-bottom: 22px;
+
+  img { width: 62%; height: 62%; object-fit: contain; }
+}
+
+.logo-nome {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  margin: 0 0 12px;
 }
 
 .logo-slogan {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 4px 0 0;
-}
-
-.home-acoes {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.btn-primario {
-  --background: #ffffff;
-  --color: #000000;
-  --border-radius: 14px;
-  font-weight: 700;
+  max-width: 270px;
   font-size: 1rem;
-  height: 54px;
-  margin-bottom: 4px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
 }
+
+.home-acoes { display: flex; flex-direction: column; gap: 4px; }
+
+.btn-primario { margin-top: 0; margin-bottom: 4px; height: 52px; }
 
 .btn-secundario-home {
-  --border-radius: 14px;
-  --color: #ffffff;
-  --border-color: #ffffff;
-  font-weight: 600;
+  --border-radius: 12px;
+  --color: #fff;
+  --border-color: rgba(255, 255, 255, 0.25);
+  --border-width: 1.5px;
+  font-weight: 700;
   font-size: 1rem;
-  height: 54px;
+  height: 52px;
+  margin: 0;
 }

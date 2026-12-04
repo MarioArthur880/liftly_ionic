@@ -1,156 +1,70 @@
-ion-content {
-  --background: var(--liftly-page-bg);
-}
-
-ion-toolbar {
-  --background: var(--liftly-surface);
-
-  ion-title {
-    font-weight: 700;
-    color: var(--liftly-text);
-  }
-}
-
-.secao-titulo {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--liftly-text);
-  margin: 4px 4px 12px;
-}
-
-.secao-convites {
-  margin-bottom: 20px;
-}
+.secao-convites { margin-bottom: 22px; }
 
 .card-convite {
   display: flex;
   align-items: center;
   gap: 12px;
   background: var(--liftly-surface);
-  border-radius: 16px;
-  padding: 12px 14px;
+  border: 1px solid var(--liftly-border);
+  border-left: 4px solid var(--liftly-primary);
+  border-radius: var(--liftly-radius);
+  padding: 12px 12px 12px 14px;
   margin-bottom: 10px;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
+  box-shadow: var(--liftly-card-shadow);
 }
 
 .convite-icone-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   background: var(--liftly-surface-tint);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 
-  ion-icon {
-    font-size: 1.2rem;
-    color: var(--liftly-primary);
-  }
+  ion-icon { font-size: 1.2rem; color: var(--liftly-primary); }
 }
 
-.convite-texto {
-  flex: 1;
-  min-width: 0;
-}
+.convite-texto { flex: 1; min-width: 0; }
+.convite-principal { font-size: 0.85rem; color: var(--liftly-subtext); margin: 0; line-height: 1.3; strong { color: var(--liftly-text); } }
+.convite-grupo { font-size: 0.95rem; font-weight: 700; color: var(--liftly-text); margin: 2px 0 0; overflow-wrap: anywhere; }
+.convite-acoes { display: flex; align-items: center; gap: 2px; }
 
-.convite-principal {
-  font-size: 0.85rem;
-  color: var(--liftly-text);
-  margin: 0;
-}
-
-.convite-grupo {
-  font-size: 0.8rem;
-  color: var(--liftly-muted);
-  margin: 2px 0 0;
-}
-
-.convite-acoes {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-ion-list {
-  background: transparent;
-  padding: 0;
-}
+ion-list { background: transparent; padding: 0; }
 
 .item-grupo {
   --background: var(--liftly-surface);
-  --border-radius: 16px;
-  --padding-start: 12px;
-  --inner-padding-end: 12px;
-  --min-height: 72px;
-  margin-bottom: 10px;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px var(--liftly-shadow);
+  --border-radius: var(--liftly-radius);
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  --min-height: 78px;
+  --border-width: 0;
+  margin-bottom: 12px;
+  border-radius: var(--liftly-radius);
+  border: 1px solid var(--liftly-border);
+  box-shadow: var(--liftly-card-shadow);
+  overflow: hidden;
 }
 
 .grupo-icone-wrap {
-  width: 44px;
-  height: 44px;
-  background: var(--liftly-surface-tint);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 4px;
+  width: 48px;
+  height: 48px;
+  background: var(--liftly-action);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  margin-inline-end: 14px;
 
-  ion-icon {
-    font-size: 1.4rem;
-    color: var(--liftly-primary);
-  }
+  ion-icon { font-size: 1.4rem; color: #fff; }
 }
 
-.grupo-nome {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--liftly-text);
-  margin-bottom: 2px;
-}
+.grupo-nome { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; color: var(--liftly-text); margin: 0 0 2px; }
+.grupo-info { font-size: 0.8rem; color: var(--liftly-muted); margin: 0; }
+.grupo-seta { color: var(--liftly-placeholder); font-size: 1.1rem; }
 
-.grupo-info {
-  font-size: 0.8rem;
-  color: var(--liftly-muted);
-  margin: 0;
-}
+.vazio-container { min-height: 55vh; }
 
-.grupo-seta {
-  color: var(--liftly-placeholder);
-}
-
-.vazio-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 55vh;
-  text-align: center;
-  padding: 20px;
-}
-
-.vazio-icon {
-  font-size: 4rem;
-  color: var(--liftly-border);
-  margin-bottom: 16px;
-}
-
-.vazio-titulo {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--liftly-text);
-  margin: 0 0 8px;
-}
-
-.vazio-texto {
-  font-size: 0.9rem;
-  color: var(--liftly-placeholder);
-  line-height: 1.5;
-  margin: 0;
-}
-
-ion-fab-button {
-  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+.fab-liftly {
+  --background: var(--liftly-action);
+  --color: #fff;
 }

@@ -97,7 +97,7 @@ export class ComunidadePage implements OnInit {
                 this.exibirMensagem('Grupo criado com sucesso!');
                 this.carregar();
               },
-              error: () => { this.criandoGrupo = false; /* A notificação é exibida pelo interceptor da API. */ }
+              error: () => { this.criandoGrupo = false; }
             });
             return true;
           }

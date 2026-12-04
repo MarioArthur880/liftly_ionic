@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import {
   IonContent, IonHeader, IonToolbar, IonButton,
-  IonItem, IonInput, IonLabel, IonBackButton, IonButtons, IonIcon, IonSpinner
+  IonInput, IonBackButton, IonButtons, IonIcon, IonSpinner
 } from '@ionic/angular/standalone';
 import { ToastController, NavController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -15,7 +15,7 @@ import { eyeOutline, eyeOffOutline } from 'ionicons/icons';
   styleUrls: ['./reset-senha.page.scss'],
   standalone: true,
   imports: [
-    IonSpinner, IonIcon, IonButtons, IonBackButton, IonLabel, IonItem,
+    IonSpinner, IonIcon, IonButtons, IonBackButton,
     IonInput, IonButton, IonContent, IonHeader, IonToolbar,
     CommonModule, ReactiveFormsModule
   ]

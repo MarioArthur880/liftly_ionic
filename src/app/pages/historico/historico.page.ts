@@ -4,7 +4,7 @@ import {
   IonContent, IonHeader, IonTitle, IonToolbar, IonIcon
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { timeOutline, barbellOutline } from 'ionicons/icons';
+import { timeOutline, barbellOutline, chevronUpOutline, chevronDownOutline } from 'ionicons/icons';
 
 import { HistoricoService } from '../../services/historico.service';
 import { AuthService } from '../../services/auth.service';
@@ -23,7 +23,6 @@ import { HistoricoModel, HistoricoExercicioModel } from '../../model/historico.m
 export class HistoricoPage implements OnInit {
 
   historico: HistoricoModel[] = [];
-  // Controla quais sessões estão expandidas
   expandidos: Set<string> = new Set();
 
   constructor(
@@ -32,7 +31,9 @@ export class HistoricoPage implements OnInit {
   ) {
     addIcons({
       'time-outline': timeOutline,
-      'barbell-outline': barbellOutline
+      'barbell-outline': barbellOutline,
+      'chevron-up-outline': chevronUpOutline,
+      'chevron-down-outline': chevronDownOutline
     });
   }
 
@@ -55,22 +56,18 @@ export class HistoricoPage implements OnInit {
     return this.expandidos.has(id);
   }
 
-  // Quantas séries foram feitas neste exercício
   seriesFeitasEx(ex: HistoricoExercicioModel): number {
     return ex.seriesFeitas ? ex.seriesFeitas.filter(s => s).length : 0;
   }
 
-  // Exercício considerado completo se todas as séries foram feitas
   exCompleto(ex: HistoricoExercicioModel): boolean {
     return ex.seriesFeitas ? ex.seriesFeitas.every(s => s) : false;
   }
 
-  // Total de séries feitas na sessão inteira
   totalSeriesFeitas(sessao: HistoricoModel): number {
     return sessao.exercicios.reduce((acc, ex) => acc + this.seriesFeitasEx(ex), 0);
   }
 
-  // Total de séries planejadas na sessão
   totalSeriesPlanejadas(sessao: HistoricoModel): number {
     return sessao.exercicios.reduce((acc, ex) => acc + ex.series, 0);
   }
