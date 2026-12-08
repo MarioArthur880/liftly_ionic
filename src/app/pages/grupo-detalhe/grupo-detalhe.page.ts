@@ -99,16 +99,17 @@ export class GrupoDetalhePage implements OnDestroy {
       },
       error: () => {
         this.carregando = false;
+
       }
     });
   }
-
 
   private abrirChatAoVivo() {
     this.fecharChatAoVivo();
     this.inscricoes = new Subscription();
     this.inscricoes.add(this.chatService.estado$.subscribe(estado => this.estadoChat = estado));
     this.inscricoes.add(this.chatService.mensagens$.subscribe(mensagem => this.aoReceberMensagem(mensagem)));
+
     this.inscricoes.add(this.chatService.reconectado$.subscribe(() => this.carregarMensagens(false)));
     this.chatService.entrar(this.grupoId);
   }
@@ -175,12 +176,14 @@ export class GrupoDetalhePage implements OnDestroy {
         this.rolarChat();
       },
       error: () => {
+
         this.enviandoMensagem = false;
       }
     });
   }
 
   teclaNoCampo(evento: KeyboardEvent) {
+
     if (evento.key === 'Enter' && !evento.shiftKey && !evento.isComposing && window.matchMedia('(hover: hover)').matches) {
       evento.preventDefault();
       this.enviarMensagem();
@@ -213,7 +216,6 @@ export class GrupoDetalhePage implements OnDestroy {
       this.rolarChat();
     }
   }
-
 
   mostrarAutor(indice: number): boolean {
     const atual = this.mensagens[indice];
@@ -313,6 +315,7 @@ export class GrupoDetalhePage implements OnDestroy {
             this.grupoService.convidar(this.grupo.id, email, this.usuarioId).subscribe({
               next: () => this.exibirMensagem('Convite enviado!'),
               error: () => {
+
               }
             });
             return true;

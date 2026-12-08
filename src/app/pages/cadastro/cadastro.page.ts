@@ -60,6 +60,7 @@ export class CadastroPage {
         this.navController.navigateRoot('/login');
       },
       error: (erro) => {
+
       }
     });
   }

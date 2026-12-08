@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'www',
   plugins: {
     LocalNotifications: {
-      // Cor do ícone da notificação no Android.
+
       iconColor: '#00B4D8'
     }
   }

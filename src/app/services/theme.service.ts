@@ -13,6 +13,7 @@ export class ThemeService {
 
   obterPreferencia(): TemaPreferencia {
     const preferencia = localStorage.getItem(TEMA_KEY);
+
     return preferencia === 'claro' ? 'claro' : 'escuro';
   }
 

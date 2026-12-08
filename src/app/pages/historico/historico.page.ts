@@ -23,6 +23,7 @@ import { HistoricoModel, HistoricoExercicioModel } from '../../model/historico.m
 export class HistoricoPage implements OnInit {
 
   historico: HistoricoModel[] = [];
+
   expandidos: Set<string> = new Set();
 
   constructor(

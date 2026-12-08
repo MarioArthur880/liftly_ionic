@@ -31,7 +31,7 @@ export class NotificacaoService {
     try {
       localStorage.setItem(ATIVA_KEY, '1');
       localStorage.setItem(NOME_KEY, (nome || '').trim().split(/\s+/)[0] || '');
-    } catch {  }
+    } catch { }
     if (!Capacitor.isNativePlatform()) return;
     try {
       const permissao = await LocalNotifications.checkPermissions();
@@ -46,9 +46,9 @@ export class NotificacaoService {
     try {
       localStorage.removeItem(ATIVA_KEY);
       localStorage.removeItem(NOME_KEY);
-    } catch {  }
+    } catch { }
     if (!Capacitor.isNativePlatform()) return;
-    try { await LocalNotifications.cancel({ notifications: [{ id: NOTIFICACAO_ID }] }); } catch { /* nada a cancelar */ }
+    try { await LocalNotifications.cancel({ notifications: [{ id: NOTIFICACAO_ID }] }); } catch { }
   }
 
   private async reagendar(): Promise<void> {
@@ -60,6 +60,7 @@ export class NotificacaoService {
 
       const nome = localStorage.getItem(NOME_KEY) || '';
       const quando = new Date(Date.now() + HORAS_SEM_ENTRAR * 60 * 60 * 1000);
+
       await LocalNotifications.cancel({ notifications: [{ id: NOTIFICACAO_ID }] });
       await LocalNotifications.schedule({
         notifications: [{
@@ -84,6 +85,6 @@ export class NotificacaoService {
         description: 'Avisa quando você passa 24 horas sem entrar no app',
         importance: 4
       });
-    } catch {  }
+    } catch { }
   }
 }

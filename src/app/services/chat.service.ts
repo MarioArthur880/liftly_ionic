@@ -20,7 +20,6 @@ const TEMPO_PONG_MS = 10_000;
 const TEMPO_ACK_MS = 12_000;
 const ESPERA_MAXIMA_MS = 15_000;
 
-
 @Injectable({ providedIn: 'root' })
 export class ChatService {
   private readonly http = inject(HttpClient);
@@ -33,7 +32,9 @@ export class ChatService {
   private readonly reconectadoSubject = new Subject<void>();
 
   readonly estado$ = this.estadoSubject.asObservable();
+
   readonly mensagens$ = this.mensagensSubject.asObservable();
+
   readonly reconectado$ = this.reconectadoSubject.asObservable();
 
   private socket: WebSocket | null = null;
@@ -49,6 +50,7 @@ export class ChatService {
 
   constructor() {
     if (typeof document !== 'undefined') {
+
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') this.reconectarAgora();
       });
@@ -88,6 +90,7 @@ export class ChatService {
         return await this.enviarPorSocket(grupoId, texto, imagem, chave);
       } catch (erro) {
         if (!(erro instanceof ErroDeTransporte)) throw erro;
+
       }
     }
     return firstValueFrom(this.enviarPorHttp(grupoId, texto, imagem, chave));
@@ -137,7 +140,7 @@ export class ChatService {
     socket.onmessage = evento => this.aoReceber(evento.data);
     socket.onerror = () => { };
     socket.onclose = evento => {
-      if (this.socket !== socket) return; 
+      if (this.socket !== socket) return;
       this.socket = null;
       this.autenticado = false;
       this.pararPing();
@@ -205,6 +208,7 @@ export class ChatService {
   }
 
   private falharPendentes(): void {
+
     for (const pendente of this.pendentes.values()) {
       clearTimeout(pendente.timer);
       pendente.reject(new ErroDeTransporte());

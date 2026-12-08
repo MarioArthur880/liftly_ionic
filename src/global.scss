@@ -1,48 +1,19 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
-/* Tipografia (empacotada no app, funciona offline) */
 @import "@fontsource-variable/inter/wght.css";
 
-/* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
-/* @import "@ionic/angular/css/palettes/dark.system.css"; */
-
-
-/* ============================================================
-   Liftly — base visual compartilhada
-   ============================================================ */
 
 html, body { background: var(--liftly-page-bg); }
 body { -webkit-font-smoothing: antialiased; }
@@ -55,7 +26,6 @@ button:focus-visible, a:focus-visible, ion-button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Cabeçalhos: limpos, sem linha, título forte */
 ion-header ion-toolbar {
   --background: var(--liftly-page-bg);
   --border-width: 0;
@@ -73,7 +43,6 @@ ion-back-button { --color: var(--liftly-text); }
 
 ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftly-text); }
 
-/* Cartões */
 .card-liftly {
   background: var(--liftly-surface);
   border: 1px solid var(--liftly-border);
@@ -81,7 +50,6 @@ ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftl
   box-shadow: var(--liftly-card-shadow);
 }
 
-/* Títulos de seção */
 .secao-header { display: flex; align-items: center; justify-content: space-between; margin: 26px 2px 12px; }
 .secao-header .secao-titulo { margin: 0; }
 .secao-titulo {
@@ -93,7 +61,6 @@ ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftl
 }
 .ver-todos { font-size: 0.85rem; font-weight: 700; color: var(--liftly-accent-text); text-decoration: none; }
 
-/* Estado vazio */
 .vazio-container {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 48px 28px; gap: 6px;
@@ -108,7 +75,6 @@ ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftl
 .vazio-titulo { font-size: 1.1rem; font-weight: 800; color: var(--liftly-text); margin: 0; }
 .vazio-texto { font-size: 0.9rem; line-height: 1.5; color: var(--liftly-subtext); margin: 0; max-width: 280px; }
 
-/* Botões */
 .btn-primario {
   --background: var(--liftly-action);
   --background-activated: var(--liftly-primary-strong);
@@ -145,7 +111,6 @@ ion-content { --background: var(--liftly-page-bg); --ion-text-color: var(--liftl
   font-weight: 600;
 }
 
-/* Campos */
 ion-input.liftly-input {
   --background: var(--liftly-input-bg);
   --border-radius: 12px;
@@ -190,7 +155,6 @@ ion-item.liftly-input {
 }
 .link-acao { color: var(--liftly-accent-text); font-weight: 700; text-decoration: none; cursor: pointer; }
 
-/* Telas de acesso (login, cadastro, recuperação) */
 .auth-pagina { --background: var(--liftly-page-bg); }
 .auth-container { max-width: 420px; margin: 0 auto; padding: 8px 4px 24px; }
 .auth-marca { display: flex; justify-content: center; margin: 4px 0 22px; img { height: 64px; width: auto; } }
@@ -199,11 +163,8 @@ ion-item.liftly-input {
 .auth-rodape { font-size: 0.92rem; color: var(--liftly-subtext); margin-top: 26px; }
 .icone-olho { color: var(--liftly-muted); cursor: pointer; font-size: 1.25rem; padding: 6px; }
 
-
-/* Alertas e toasts alinhados ao visual */
 ion-toast { --border-radius: 12px; }
 
-/* Marca: tile sólido + símbolo branco */
 .marca-tile {
   display: grid; place-items: center;
   width: 40px; height: 40px; border-radius: 12px;

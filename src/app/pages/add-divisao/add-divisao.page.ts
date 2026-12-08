@@ -198,7 +198,7 @@ export class AddDivisaoPage implements OnInit {
         this.exibirMensagem(this.modoEdicao ? 'Divisão atualizada!' : 'Divisão criada!');
         this.navController.navigateBack('/tabs/divisoes');
       },
-      error: () => { this.salvando = false;}
+      error: () => { this.salvando = false; }
     });
   }
 
